@@ -19,7 +19,7 @@ import java.util.HashMap;
  * o7 CMDR
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class SaluteCommand extends NoPrefixCommand {

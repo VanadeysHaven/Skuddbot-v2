@@ -15,7 +15,7 @@ import java.text.MessageFormat;
  * Hugs punches, whatever, this command can do it.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public abstract class ActionCommand extends Command {

@@ -25,7 +25,7 @@ import java.util.Date;
  * Command used to claim daily bonuses.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.1.1
  */
 public class DailyBonusCommand extends Command implements SlashCapable {

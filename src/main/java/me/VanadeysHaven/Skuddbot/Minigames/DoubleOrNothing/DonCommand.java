@@ -19,7 +19,7 @@ import java.util.ArrayList;
  * Command for starting a game of double or nothing.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.1.1
  */
 public class DonCommand extends Command {

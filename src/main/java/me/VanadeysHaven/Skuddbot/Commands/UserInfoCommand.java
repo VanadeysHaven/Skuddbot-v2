@@ -24,7 +24,7 @@ import java.awt.*;
  * Used for viewing info about users.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class UserInfoCommand extends Command {

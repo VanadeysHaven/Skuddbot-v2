@@ -12,7 +12,7 @@ import net.dv8tion.jda.api.entities.Message;
  * Command for clearing cooldowns.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class ClearCooldownCommand extends Command {

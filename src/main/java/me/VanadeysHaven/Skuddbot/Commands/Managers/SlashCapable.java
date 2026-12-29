@@ -7,6 +7,13 @@ import net.dv8tion.jda.api.interactions.commands.build.SlashCommandData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+/**
+ * Interface for commands that can be used as a slash command.
+ *
+ * @author Tim (Vanadey's Haven)
+ * @version 2.5
+ * @since 2.5
+ */
 public interface SlashCapable {
 
     Logger logger = LoggerFactory.getLogger(SlashCapable.class);

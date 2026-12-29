@@ -10,6 +10,13 @@ import net.dv8tion.jda.api.entities.User;
 import net.dv8tion.jda.api.entities.channel.middleman.MessageChannel;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
 
+/**
+ * Class containing useful functions for slash commands.
+ *
+ * @author Tim (Vanadey's Haven)
+ * @version 2.5
+ * @since 2.5
+ */
 public class SlashCommandRequest implements CommandRequest {
 
     @Getter private final SlashCommandInteractionEvent interactionEvent;

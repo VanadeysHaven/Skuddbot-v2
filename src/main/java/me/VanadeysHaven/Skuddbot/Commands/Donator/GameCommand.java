@@ -11,7 +11,7 @@ import net.dv8tion.jda.api.entities.Activity;
  * Command used to change the current playing status.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class GameCommand extends Command {

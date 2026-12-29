@@ -17,7 +17,7 @@ import net.dv8tion.jda.api.entities.User;
  * Command for viewing and altering server settings.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class ServerSettingsCommand extends Command {

@@ -18,7 +18,7 @@ import net.dv8tion.jda.api.entities.Message;
  * Command for editing global settings.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class GlobalSettingsCommand extends Command {

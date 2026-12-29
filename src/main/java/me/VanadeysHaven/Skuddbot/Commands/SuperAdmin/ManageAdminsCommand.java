@@ -22,7 +22,7 @@ import java.sql.SQLException;
  * Command used to add admins.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class ManageAdminsCommand extends Command {

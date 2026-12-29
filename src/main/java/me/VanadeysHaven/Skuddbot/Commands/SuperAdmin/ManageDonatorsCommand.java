@@ -18,7 +18,7 @@ import java.util.HashMap;
  * Used to manage donators.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class ManageDonatorsCommand extends Command {

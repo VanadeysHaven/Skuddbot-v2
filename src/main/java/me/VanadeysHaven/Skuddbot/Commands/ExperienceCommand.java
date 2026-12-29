@@ -16,7 +16,7 @@ import net.dv8tion.jda.api.entities.User;
  * Used for viewing experience.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class ExperienceCommand extends Command {

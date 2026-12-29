@@ -19,7 +19,7 @@ import java.util.List;
  * Command used to purge messages.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.2.1
  */
 public class PurgeCommand extends Command {

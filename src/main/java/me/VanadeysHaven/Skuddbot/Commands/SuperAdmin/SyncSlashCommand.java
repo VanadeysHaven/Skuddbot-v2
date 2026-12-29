@@ -13,8 +13,8 @@ import java.util.List;
  * Command for registering all slash commands in the server it is used in, or clearing them with -clear.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
- * @since 2.4
+ * @version 2.5
+ * @since 2.5
  */
 public class SyncSlashCommand extends Command {
 

@@ -23,7 +23,7 @@ import org.slf4j.LoggerFactory;
  * Used to view and edit stats.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public final class StatsCommand extends Command {

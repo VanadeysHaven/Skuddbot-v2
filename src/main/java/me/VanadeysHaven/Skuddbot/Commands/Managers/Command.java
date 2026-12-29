@@ -14,7 +14,7 @@ import java.text.MessageFormat;
  *
  * @author Tim (Vanadey's Haven)
  * @since 2.2.1
- * @version 2.0
+ * @version 2.5
  */
 public abstract class Command {
 

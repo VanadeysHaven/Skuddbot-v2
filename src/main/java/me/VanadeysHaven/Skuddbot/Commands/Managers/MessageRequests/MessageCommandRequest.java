@@ -18,7 +18,7 @@ import net.dv8tion.jda.api.entities.channel.middleman.MessageChannel;
  * Class containing useful commands for message commands
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since ALPHA-2.0
  */
 public class MessageCommandRequest implements CommandRequest {

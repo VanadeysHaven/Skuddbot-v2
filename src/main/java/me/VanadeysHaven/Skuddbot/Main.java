@@ -23,7 +23,7 @@ import java.util.Timer;
  *
  * @author Tim (Vanadey's Haven)
  * @since 2.3.2
- * @version 2.1
+ * @version 2.5
  */
 public final class Main {
 

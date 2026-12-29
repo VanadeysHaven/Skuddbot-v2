@@ -7,7 +7,7 @@ import me.VanadeysHaven.Skuddbot.Commands.Managers.MessageRequests.CommandReques
  * We all sometimes need a little panic in our lives.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.3.23
+ * @version 2.5
  * @since 2.0
  */
 public class PanicCommand extends Command {

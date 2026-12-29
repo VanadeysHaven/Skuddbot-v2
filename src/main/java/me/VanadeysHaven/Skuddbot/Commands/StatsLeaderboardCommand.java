@@ -20,7 +20,7 @@ import java.util.LinkedHashMap;
  * Command for stat leaderboards.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class StatsLeaderboardCommand extends Command {

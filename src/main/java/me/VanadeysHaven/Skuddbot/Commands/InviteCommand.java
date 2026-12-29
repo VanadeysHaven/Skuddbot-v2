@@ -7,7 +7,7 @@ import me.VanadeysHaven.Skuddbot.Commands.Managers.MessageRequests.CommandReques
  * Command used to get the invite link for the bot.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.3.23
+ * @version 2.5
  * @since 2.1
  */
 public class InviteCommand extends Command {

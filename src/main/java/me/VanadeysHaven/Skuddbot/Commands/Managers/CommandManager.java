@@ -30,7 +30,7 @@ import java.util.List;
  *
  * @author Tim (Vanadey's Haven)
  * @since 2.3.23
- * @version 2.4
+ * @version 2.5
  */
 public class CommandManager implements HelpGenerator {
 

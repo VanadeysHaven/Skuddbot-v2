@@ -11,8 +11,8 @@ import net.dv8tion.jda.api.entities.channel.middleman.MessageChannel;
  * Interface for useful functions for during commands.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
- * @since 2.4
+ * @version 2.5
+ * @since 2.5
  */
 public interface CommandRequest {
     

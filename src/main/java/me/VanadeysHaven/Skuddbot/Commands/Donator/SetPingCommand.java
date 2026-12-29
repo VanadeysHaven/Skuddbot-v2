@@ -11,7 +11,7 @@ import me.VanadeysHaven.Skuddbot.Enums.PermissionLevel;
  * Used for donators to set their ping message.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.0
  */
 public class SetPingCommand extends Command {

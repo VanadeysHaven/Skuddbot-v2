@@ -42,7 +42,7 @@ import java.util.Iterator;
  *
  * @author Tim (Vanadey's Haven)
  * @since 2.3.22
- * @version 2.4
+ * @version 2.5
  */
 public final class Skuddbot {
 

@@ -21,7 +21,7 @@ import java.util.ArrayList;
  * The command for Free for All
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.2
  */
 public final class FfaCommand extends Command {

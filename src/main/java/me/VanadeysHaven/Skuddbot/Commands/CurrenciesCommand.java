@@ -20,7 +20,7 @@ import net.dv8tion.jda.api.entities.User;
  * Command used to see and edit user currencies.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.1.1
  */
 public class CurrenciesCommand extends Command {

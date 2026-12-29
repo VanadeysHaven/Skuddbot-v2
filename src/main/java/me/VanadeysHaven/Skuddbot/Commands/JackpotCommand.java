@@ -12,7 +12,7 @@ import java.text.MessageFormat;
  * Command used for retrieving the Jackpot amount.
  *
  * @author Tim (Vanadey's Haven)
- * @version 2.4
+ * @version 2.5
  * @since 2.2.1
  */
 public class JackpotCommand extends Command {
