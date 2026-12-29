@@ -58,6 +58,19 @@ public abstract class Command {
     }
 
     public String formatHelp(String commandPrefix){
+        String invokerString = formatInvokers(commandPrefix);
+
+        if(hasWikiUrl())
+            return MessageFormat.format(HELP_FORMAT, invokerString, description, getWikiUrl());
+        else
+            return MessageFormat.format(HELP_FORMAT_NO_WIKI, invokerString, description);
+    }
+
+    private String formatInvokers(String commandPrefix){
+        // Only the primary invoker is registered as a slash command, the prefix invokers just redirect to it.
+        if(this instanceof SlashCapable)
+            return "`/" + invokers[0] + "`";
+
         StringBuilder sb = new StringBuilder();
         for(int i = 0; i < MAX_ALIASES && i < invokers.length; i++){
             sb.append("`");
@@ -72,10 +85,7 @@ public abstract class Command {
             invokerString += " +" + remainingAliases + " other " + (remainingAliases == 1 ? "alias" : "aliases");
         }
 
-        if(hasWikiUrl())
-            return MessageFormat.format(HELP_FORMAT, invokerString, description, getWikiUrl());
-        else
-            return MessageFormat.format(HELP_FORMAT_NO_WIKI, invokerString, description);
+        return invokerString;
     }
 
     public boolean hasWikiUrl(){
