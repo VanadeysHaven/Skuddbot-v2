@@ -19,7 +19,7 @@ public enum Emoji {
     ARROWS_CC               ("\uD83D\uDD04", "arrows_counterclockwise"),
     ARROWS_LR               ("↔️", "left_right_arrow"),
     ARROW_LEFT_HOOK         ("↩️", "leftwards_arrow_with_hook"),
-    WARNING                 ("⚠", "warning"),
+    WARNING                 ("⚠️", "warning"),
     X                       ("❌", "x"),
     HOURGLASS_FLOWING_SAND  ("⏳", "hourglass_flowing_sand"),
     CROSSED_SWORDS          ("⚔\uFE0F", "crossed_swords"),

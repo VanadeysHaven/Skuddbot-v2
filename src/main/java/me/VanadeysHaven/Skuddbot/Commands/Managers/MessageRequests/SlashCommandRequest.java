@@ -3,6 +3,7 @@ package me.VanadeysHaven.Skuddbot.Commands.Managers.MessageRequests;
 import lombok.Getter;
 import me.VanadeysHaven.Skuddbot.Enums.Emoji;
 import me.VanadeysHaven.Skuddbot.Profiles.Users.SkuddUser;
+import me.VanadeysHaven.Skuddbot.Utilities.MiscUtils;
 import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.User;
@@ -25,14 +26,12 @@ public class SlashCommandRequest implements CommandRequest {
 
     @Override
     public User getSender() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getSender'");
+        return interactionEvent.getUser();
     }
 
     @Override
     public Member getMember() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getMember'");
+        return interactionEvent.getMember();
     }
 
     @Override
@@ -49,8 +48,7 @@ public class SlashCommandRequest implements CommandRequest {
 
     @Override
     public Guild getGuild() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getGuild'");
+        return interactionEvent.getGuild();
     }
 
     @Override
@@ -67,8 +65,7 @@ public class SlashCommandRequest implements CommandRequest {
 
     @Override
     public void replyError(String message) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'replyError'");
+        interactionEvent.reply(MiscUtils.stripEveryone(Emoji.X.getUnicode() + " " + message)).setEphemeral(true).queue();
     }
 
     @Override
@@ -79,8 +76,7 @@ public class SlashCommandRequest implements CommandRequest {
 
     @Override
     public void reply(String message) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'reply'");
+        interactionEvent.reply(MiscUtils.stripEveryone(message)).queue();
     }
 
     @Override

@@ -14,10 +14,8 @@ import me.VanadeysHaven.Skuddbot.Profiles.Users.Settings.UserSettingsContainer;
 import me.VanadeysHaven.Skuddbot.Profiles.Users.SkuddUser;
 import me.VanadeysHaven.Skuddbot.Profiles.Users.Stats.Stat;
 import me.VanadeysHaven.Skuddbot.Profiles.Users.Stats.StatsContainer;
-import me.VanadeysHaven.Skuddbot.Utilities.MessagesUtils;
 import me.VanadeysHaven.Skuddbot.Utilities.TimeUtils;
 import net.dv8tion.jda.api.entities.Guild;
-import net.dv8tion.jda.api.entities.Message;
 
 import java.text.MessageFormat;
 import java.util.Calendar;
@@ -91,8 +89,7 @@ public class DailyBonusCommand extends Command implements SlashCapable {
     @Override
     public void run(CommandRequest request) {
         Guild server = request.getGuild();
-        Message message = request.asMessageRequest().getMessage();
-        SkuddUser user = pm.getUser(server.getIdLong(), message.getAuthor().getIdLong());
+        SkuddUser user = pm.getUser(server.getIdLong(), request.getSender().getIdLong());
         SkuddServer sServer = sm.getServer(server.getIdLong());
         ServerSettingsContainer settings = sServer.getSettings();
         UserSettingsContainer uSettings = user.getSettings();
@@ -103,7 +100,7 @@ public class DailyBonusCommand extends Command implements SlashCapable {
         long lastClaim = user.getStats().getLong(Stat.DAILY_LAST_CLAIM);
 
         if(!helper.canClaim(lastClaim, currentDay)){
-            MessagesUtils.addReaction(message, Emoji.X, "You can't claim your daily bonus yet. - You can claim it again in " + helper.formatTimeUntilNextClaim(currentTime));
+            request.replyError("You can't claim your daily bonus yet. - You can claim it again in " + helper.formatTimeUntilNextClaim(currentTime));
             return;
         }
 
@@ -152,7 +149,7 @@ public class DailyBonusCommand extends Command implements SlashCapable {
         }
 
         String msg = MessageFormat.format(MESSAGE_FORMAT, request.getMember().getEffectiveName(), multiplierString, bonusStr, calculator.getCurrencyBonus(), calculator.getExperienceBonus(), streakString);
-        MessagesUtils.sendPlain(request.getChannel(), msg);
+        request.reply(msg);
     }
 
     static class Helper {

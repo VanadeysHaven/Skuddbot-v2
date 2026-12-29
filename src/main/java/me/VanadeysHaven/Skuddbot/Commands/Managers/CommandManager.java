@@ -16,11 +16,14 @@ import net.dv8tion.jda.api.entities.Guild;
 import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.entities.channel.ChannelType;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
+import net.dv8tion.jda.api.interactions.commands.build.SlashCommandData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.management.ManagementFactory;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * This class is responsible for registering commands and process incoming requests for commands.
@@ -34,6 +37,11 @@ public class CommandManager implements HelpGenerator {
     private static final Logger logger = LoggerFactory.getLogger(CommandManager.class);
     private static final ServerManager sm = ServerManager.getInstance();
     private static final ProfileManager pm = ProfileManager.getInstance();
+
+    private static final long RECENT_RESTART_MILLIS = 90 * 60 * 1000;
+    private static final String RECENT_RESTART_NOTICE = Emoji.WARNING.getUnicode() + " The bot has restarted in the last 90 minutes. " +
+            "Any slash command changes need 60 minutes to propagate through Discord. " +
+            "If the command doesn't show or work in Discord, please try again later.";
 
     private ArrayList<Command> commands;
     private ArrayList<NoPrefixCommand> noPrefixCommands;
@@ -61,6 +69,20 @@ public class CommandManager implements HelpGenerator {
     public void registerNoPrefixCommand(NoPrefixCommand command){
         logger.info("Registering NoPrefixCommand " + command.toString() + " with invokers " + String.join(",", command.getInvokers()) + " and required permission " + command.getRequiredPermission());
         noPrefixCommands.add(command);
+    }
+
+    /**
+     * Collects the slash command data of every registered slash capable command. Commands without valid data are left out.
+     *
+     * @return The slash command data of all slash capable commands.
+     */
+    public List<SlashCommandData> getSlashCommandData(){
+        List<SlashCommandData> data = new ArrayList<>();
+        for(Command command : commands)
+            if(command instanceof SlashCapable)
+                ((SlashCapable) command).getCommandData().ifPresent(data::add);
+
+        return data;
     }
 
     public String getHelp(Identifier id, int amount, int offset){
@@ -182,7 +204,7 @@ public class CommandManager implements HelpGenerator {
                 return;
             }
 
-            command.run(new MessageCommandRequest(message));
+            runOrRedirect(command, new MessageCommandRequest(message));
             return;
         }
     }
@@ -224,7 +246,8 @@ public class CommandManager implements HelpGenerator {
                 continue;
             }
 
-            command.run(new MessageCommandRequest(message));
+            runOrRedirect(command, new MessageCommandRequest(message));
+            return;
         }
     }
 
@@ -243,6 +266,23 @@ public class CommandManager implements HelpGenerator {
 
             command.run(new MessageCommandRequest(message));
         }
+    }
+
+    private void runOrRedirect(Command command, MessageCommandRequest request){
+        if(command instanceof SlashCapable){
+            String redirect = Emoji.ARROW_RIGHT.getUnicode() + " This command has moved. Use `/" + command.getInvokers()[0] + "` instead.";
+            if(hasRecentlyRestarted())
+                redirect += "\n" + RECENT_RESTART_NOTICE;
+
+            request.reply(redirect);
+            return;
+        }
+
+        command.run(request);
+    }
+
+    private boolean hasRecentlyRestarted(){
+        return ManagementFactory.getRuntimeMXBean().getUptime() < RECENT_RESTART_MILLIS;
     }
 
     private boolean matchesInvoker(Command command, String requestedInvoker){

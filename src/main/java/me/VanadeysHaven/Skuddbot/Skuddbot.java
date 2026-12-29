@@ -82,7 +82,8 @@ public final class Skuddbot {
                 new ExperienceCommand(), new StatsLeaderboardCommand(), new RiotCommand(), new FlipCommand(), new SetPingCommand(), new HugCommand(), new PunchCommand(),
                 new GlobalSettingsCommand(), new ClearCooldownCommand(), new SaluteCommand(), new PanicCommand(), new UserInfoCommand(), new AboutCommand(),
                 new ServerInfoCommand(), new BlackjackCommand(), new ChallengeCommand(), new InviteCommand(), new CurrenciesCommand(), new CurrenciesLeaderboardCommand(),
-                new DailyBonusCommand(), new DonCommand(), new FfaCommand(), new PurgeCommand(), new JackpotCommand());
+                new DailyBonusCommand(), new DonCommand(), new FfaCommand(), new PurgeCommand(), new JackpotCommand(),
+                new SyncSlashCommand(commandManager));
 
 //        commandManager.registerCommand(new TestCommand());
 
@@ -94,6 +95,14 @@ public final class Skuddbot {
     void registerListeners() {
         logger.info("Registering event listener...");
         api.addEventListener(new SkuddEventListener(commandManager));
+    }
+
+    void registerSlashCommands() {
+        logger.info("Registering global slash commands...");
+        // This overwrites every global slash command, so always pass the complete list.
+        api.updateCommands().addCommands(commandManager.getSlashCommandData()).queue(
+                registered -> logger.info("Registered " + registered.size() + " global slash commands."),
+                error -> logger.error("Failed to register global slash commands.", error));
     }
 
     public HelpGenerator getHelpGenerator(){

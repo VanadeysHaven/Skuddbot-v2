@@ -61,6 +61,7 @@ public final class Main {
         skuddbot.registerCommands();
         skuddbot.buildAndLogin();
         skuddbot.registerListeners();
+        skuddbot.registerSlashCommands();
         skuddbot.loadGlobalSettings();
         timer.schedule(new TenMinutes(), Constants.TEN_MINUTE_TIMER_DELAY, Constants.TEN_MINUTE_TIMER_DELAY);
         new AppearanceManager().appearanceStartup();
